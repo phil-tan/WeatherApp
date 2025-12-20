@@ -230,10 +230,10 @@ with tab1:
             )
         col_primary, col_secondary = st.columns(2)
         y_axis_options = [
-            ('TMP', 'Dry Bulb Temp (°C)'),
-            ('DEW', 'Dew Point Temp (°C)'),
+            ('TMP', 'Dry Bulb Temp'),
+            ('DEW', 'Dew Point Temp'),
             ('RH', 'Relative Humidity (%)'),
-            ('WETBULB', 'Wet Bulb (°C)'),
+            ('WETBULB', 'Wet Bulb Temp'),
             ('SLP', 'Sea Level Press (bar)'),
         ]
 

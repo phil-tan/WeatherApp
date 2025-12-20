@@ -116,7 +116,7 @@ def plot_data(desired_interval, primary_choices, secondary_choices, df_dict=None
                 ),
         ),
         yaxis=dict(
-            title='Primary Axis',
+            title='Primary Axis (Temperature in °C / Pressure in bar / Humidity in %)',
             autorange = True,
             fixedrange= False
         ),

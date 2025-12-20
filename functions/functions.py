@@ -96,7 +96,7 @@ def convert_units(df, from_unit='metric', to_unit='imperial'):
     Convert weather data units between metric and imperial.
     
     Args:
-        df (pd.DataFrame): Weather dataframe with TMP, DEW, WET_BULB (°C), SLP (bar)
+        df (pd.DataFrame): Weather dataframe with TMP, DEW, WETBULB (°C), SLP (bar)
         from_unit (str): Source unit system ('metric' or 'imperial')
         to_unit (str): Target unit system ('metric' or 'imperial')
     
@@ -113,17 +113,13 @@ def convert_units(df, from_unit='metric', to_unit='imperial'):
         for col in ['TMP', 'DEW', 'WETBULB']:
             if col in df.columns:
                 df[col] = (df[col] * 9/5) + 32
-        # bar to inHg: 1 bar = 29.5301 inHg
-        if 'SLP' in df.columns:
-            df['SLP'] = df['SLP'] * 29.5301
+        # SLP stays in bar (no conversion)
     
     elif from_unit == 'imperial' and to_unit == 'metric':
         # Fahrenheit to Celsius: (F - 32) * 5/9
         for col in ['TMP', 'DEW', 'WETBULB']:
             if col in df.columns:
                 df[col] = (df[col] - 32) * 5/9
-        # inHg to bar: 1 inHg = 0.0338639 bar
-        if 'SLP' in df.columns:
-            df['SLP'] = df['SLP'] * 0.0338639
+        # SLP stays in bar (no conversion)
     
     return df
